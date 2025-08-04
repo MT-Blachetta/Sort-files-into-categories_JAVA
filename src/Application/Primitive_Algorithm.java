@@ -1,13 +1,21 @@
 package Application;
 
+/**
+ * Alternative naive string matching algorithm that compares character arrays
+ * without any preprocessing.
+ */
 public class Primitive_Algorithm implements Algorithm {
-	
-	
-	public boolean stringmatch(String key, String title)
-	
-	{  //hier ist der Fehler Nullpointer Exeption
-		if(key.isEmpty()||title.isEmpty())
-			return false;
+
+
+        /**
+         * Checks if {@code key} occurs in {@code title} using a sliding window
+         * approach.
+         */
+        public boolean stringmatch(String key, String title)
+
+        {  //hier ist der Fehler Nullpointer Exeption
+                if(key.isEmpty()||title.isEmpty())
+                        return false;
 			
 		char[] key_sequence = key.toCharArray();
 		char[] title_sequence = title.toCharArray();

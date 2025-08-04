@@ -13,12 +13,16 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import GUI.View;
 
-public class Controller 
+/**
+ * Central controller for the application. It connects the user interface with
+ * the underlying model and reacts to button clicks in the GUI.
+ */
+public class Controller
 {
-	
-	 static File CategoryList, Source, Destination;
-	        View v;
-	        Model m;
+
+         static File CategoryList, Source, Destination;
+                View v;
+                Model m;
         
         
         
@@ -33,11 +37,15 @@ public class Controller
         	v.Start.addActionListener(new StartListener());
         	
         }
-  //--------------------------------------------------------------------------------------------     
-       class ChooseListener implements ActionListener 
+  //--------------------------------------------------------------------------------------------
+       /**
+        * Listener for the three file chooser buttons. Updates the text fields
+        * with the selected paths.
+        */
+       class ChooseListener implements ActionListener
        {
-    	  public void actionPerformed(ActionEvent e)
-    	   {
+          public void actionPerformed(ActionEvent e)
+           {
     		   switch(e.getActionCommand())
     		   {
     		   case "choosertextfile":  
@@ -110,12 +118,16 @@ public class Controller
     		   }
     	   }
        }
-       
-       
-       class StartListener implements ActionListener 
+
+
+       /**
+        * Starts processing once the user presses the start button and all
+        * necessary inputs are present.
+        */
+       class StartListener implements ActionListener
        {
-    	   public void actionPerformed (ActionEvent e)
-    	   {
+           public void actionPerformed (ActionEvent e)
+           {
     		   boolean cond1 = false;
     		   boolean cond2 = false;
     		   boolean cond3 = false;
@@ -153,7 +165,7 @@ public class Controller
     		        	 
     		        	   if (yes)
     		        	   {
-    		        		   result = "Übereinstimmungen gefunden !";
+    		        		   result = "Ãœbereinstimmungen gefunden !";
     		        	   }
     		        	   else
     		        	   {
@@ -161,7 +173,7 @@ public class Controller
     		        	   }
     		        	   
     		        	  JOptionPane.showMessageDialog( v.Window,
-    		        			  "Aktion erfolgreich ausgeführt:  " + result ,
+    		        			  "Aktion erfolgreich ausgefÃ¼hrt:  " + result ,
     		  					"Mitteilung",
     		  					JOptionPane.PLAIN_MESSAGE
     		  		        );
@@ -170,7 +182,7 @@ public class Controller
     		           {
     		        	   JOptionPane.showMessageDialog(
     		   					v.Window,
-    		   					"Es sind ungültige Angaben vorhanden !",
+    		   					"Es sind ungÃ¼ltige Angaben vorhanden !",
     		   					"FEHLER",
     		   					JOptionPane.OK_OPTION
     		   		        );
@@ -180,11 +192,14 @@ public class Controller
     		   
     	   }
        }
-       
-       class TextConfirmListener implements ActionListener 
+
+       /**
+        * Simple listener used when creating categories directly via text input.
+        */
+       class TextConfirmListener implements ActionListener
        {
-    	   public void actionPerformed (ActionEvent e)
-    	   {
+           public void actionPerformed (ActionEvent e)
+           {
     	   String s = v.kategorie.getText();
     			  
     	   if (s.isEmpty())
