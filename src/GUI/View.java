@@ -9,7 +9,11 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
-public class View 
+/**
+ * Builds the Swing user interface for selecting directories and starting the
+ * file categorization process.
+ */
+public class View
 {
 	
 	public JFrame Window;
@@ -23,9 +27,9 @@ public class View
 	{    
 		Window = new JFrame("Kategorisieren Suchen Ordnen");
 		Create = new JButton("Neue Kategorie anlegen");
-		ChooserTextfile = new JButton("Suchbegriffsliste w‰hlen");
+		ChooserTextfile = new JButton("Suchbegriffsliste w√§hlen");
 		ChooserDestination = new JButton ("Kategorie aussuchen");
-		ChooserSource = new JButton ("Suchverzeichnis w‰hlen");
+		ChooserSource = new JButton ("Suchverzeichnis w√§hlen");
 		Next = new JButton("next");
 		Start = new JButton("START");
 		textinput = new JTextField();

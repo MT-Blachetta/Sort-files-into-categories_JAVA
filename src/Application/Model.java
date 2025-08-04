@@ -14,107 +14,111 @@ import java.util.ArrayList;
 import Persistence.Recorder;
 
 
+/**
+ * Core logic of the application. Reads search terms from a file, scans source
+ * directories and moves matching files into the destination while recording the
+ * actions.
+ */
 public class Model {
+
+
+        Matcher strcmp;
+        String[] terms;
+        boolean result;
 	
 	
-	Matcher strcmp; 
-	String[] terms;
-	boolean result; 
 	
+        /**
+         * Creates a new model instance with a default string comparison
+         * algorithm.
+         */
+        public Model ()
+        {
+                strcmp = new Matcher(new CharbyChar());
+                result = false;
+        }
 	
-	
-	public Model ()
-	{
-		strcmp = new Matcher(new CharbyChar());
-		result = false;
-	}
-	
-	public void Start (File sdir, File ddir) throws IOException 
-	{
-		System.out.println(sdir.toString());
-		
-		
-	
-	   
-	
-		    
-		  for(String term : terms)
-		  {
-			 drecusion(sdir,ddir,term); 
-  	      } 
-		  
-					
-						
-	}
+        /**
+         * Starts the scan of the source directory and processes all search
+         * terms.
+         */
+        public void Start (File sdir, File ddir) throws IOException
+        {
+                System.out.println(sdir.toString());
+
+                  for(String term : terms)
+                  {
+                         drecusion(sdir,ddir,term);
+              }
+
+        }
 	
 	  
-	public void drecusion (File sdir, File ddir, String key) throws IOException
-	{
-		System.out.println(sdir.toString());
-		File[] filelist;
-		File root = new File( sdir.getAbsolutePath() ); 
-	    filelist = root.listFiles();
-	        
-		
-		
-		
-		Recorder docfile = new Recorder(ddir, sdir.getName());
-		
-		
+        /**
+         * Recursively traverses the source directory looking for files whose
+         * names contain the given key. Matching files are moved to the
+         * destination directory.
+         */
+        public void drecusion (File sdir, File ddir, String key) throws IOException
+        {
+                System.out.println(sdir.toString());
+                File[] filelist;
+                File root = new File( sdir.getAbsolutePath() );
+            filelist = root.listFiles();
+
+                Recorder docfile = new Recorder(ddir, sdir.getName());
+
+                        System.out.println(key);
+
+                    for ( File f : filelist )
+                    {
+                        System.out.println(f.toString());
+                         if(f.exists())
+                         {
+                                        if(f.isDirectory())
+                                        {
+                                                System.out.println("is directory");
+                                                drecusion(f,ddir,key);
+                                        }
+                                        else
+                                        {
+
+                                        if(strcmp.search(key, f.getName()))
+                                        {
+                                                System.out.println("File recognized");
+                                                        result = true;
+                                                        try {
+                                                                                movefile(f, ddir, docfile);
+                                                                        } catch (IOException e)
+                                                        {
+
+                                                                                e.printStackTrace();   }
+
+
+                                        }
+
+                                        }
+
+                                }
+                    }
+
+                    return;
+
+
+
+
+
+
+        }
 	
-	   
-	
-		    
-		 
-		    	System.out.println(key);
-		   
-		    for ( File f : filelist ) 
-		    {   
-		    	System.out.println(f.toString());
-		    	 if(f.exists())
-		         {   
-		    			if(f.isDirectory())
-		    			{
-		    				System.out.println("is directory");
-		    				drecusion(f,ddir,key);
-		    			}
-		    			else
-		    			{
-		            
-			                if(strcmp.search(key, f.getName())) 
-			                { 
-			                	System.out.println("File recognized");
-				                	result = true;
-				                	try {
-										movefile(f, ddir, docfile);
-									} catch (IOException e) 
-				                	{
-										
-										e.printStackTrace();   }
-				                	
-				                	
-			                }
-		    			
-		    			}
-		                
-		        	}  
-		    }
-		    
-		    return;
-		             
-		         
-		  
-					
-						
-					
-	}
-	
-	public void initialize (File list) throws IOException
-	{
-       
-        
-		
-		FileReader reader = null;
+        /**
+         * Reads the list of search terms from a text file and stores them in an
+         * array.
+         */
+        public void initialize (File list) throws IOException
+        {
+
+                FileReader reader = null;
         ArrayList<String> collector = new ArrayList<String>();
         String test = "";
 	
@@ -157,7 +161,7 @@ public class Model {
 		    
 		    System.out.println("Line 140");
 		    terms = collector.toArray(new String[collector.size()]);
-		    System.out.println("ERFOLG initialize (vorl‰ufig)");
+		    System.out.println("ERFOLG initialize (vorl√§ufig)");
 		    
 			buffer.close();
 		
@@ -168,19 +172,25 @@ public class Model {
 	
 
 
+/**
+ * Moves a single file into the destination directory and writes a log entry.
+ */
 public void movefile(File datei, File ziel, Recorder docfile) throws IOException
 {
-	Path source = datei.toPath();
-	Path destin = ziel.toPath();
+        Path source = datei.toPath();
+        Path destin = ziel.toPath();
 
-	Files.move(source, destin.resolve(source.getFileName()),  REPLACE_EXISTING);
-	docfile.note(datei.toString(),"move successfull");
+        Files.move(source, destin.resolve(source.getFileName()),  REPLACE_EXISTING);
+        docfile.note(datei.toString(),"move successfull");
 }
 
+/**
+ * Resets temporary data after a run.
+ */
 public void end ()
 {
-	terms = null;
-	result = false;
+        terms = null;
+        result = false;
 }
 
 
